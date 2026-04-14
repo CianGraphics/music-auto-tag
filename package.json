@@ -1,0 +1,58 @@
+{
+  "name": "music-auto-tag",
+  "productName": "音乐自动标签系统",
+  "version": "1.0.0",
+  "author": "music-auto-tag",
+  "description": "基于AI的音乐自动标签系统 - 桌面客户端",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev:electron": "electron .",
+    "build:electron": "node scripts/build-electron.js",
+    "build:electron:win": "node scripts/build-electron.js",
+    "build:electron:linux": "node scripts/build-electron.js --linux",
+    "build:electron:mac": "node scripts/build-electron.js --mac",
+    "dist": "electron-builder --win --x64",
+    "postinstall": "node node_modules/electron/install.js",
+    "start": "npm run dev:electron"
+  },
+  "config": {
+    "electron": {
+      "mirror": "https://registry.npmmirror.com/-/binary/electron/"
+    }
+  },
+  "build": {
+    "appId": "com.musicautotag.app",
+    "productName": "音乐自动标签系统",
+    "directories": {
+      "output": "electron-release"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": ["**/*"]
+      }
+    ],
+    "asarUnpack": [
+      "backend/**/*"
+    ],
+    "win": {
+      "target": ["nsis"],
+      "publisherName": "music-auto-tag"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Audio"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.music"
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}

@@ -1,0 +1,48 @@
+# 依赖
+node_modules/
+ai-engine/venv/
+ai-engine/__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+frontend/.env.desktop
+frontend/.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+npm-debug.log*
+
+# 构建输出
+frontend/dist/
+electron-release/
+
+# 数据文件
+data/cache/
+data/features_30_sec.csv
+ai-engine/final_model.pth
+ai-engine/*.pth
+
+# 其他
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
+*.aac
